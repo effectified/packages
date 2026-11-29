@@ -1,10 +1,10 @@
 {
 	"package": "sharp",
-	"version": "0.35.5",
+	"version": "0.35.6",
 	"types": {
 		"from": "bundled",
 		"package": "sharp",
-		"version": "0.35.5"
+		"version": "0.35.6"
 	},
 	"entry": "named",
 	"exports": [
