@@ -7,17 +7,17 @@
   "description": "nodemailer in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged",
   "upstream": {
     "package": "nodemailer",
-    "version": "10.6.1",
+    "version": "10.6.2",
     "npm": "https://www.npmjs.com/package/nodemailer"
   },
-  "version": "10.6.1+6",
+  "version": "10.6.2",
   "engine": "0.4.0",
   "page": "https://effectified.dev/nodemailer",
   "source": "https://github.com/effectified/packages/tree/main/targets/nodemailer",
   "install": {
     "latest": "https://effectified.dev/nodemailer.tgz",
-    "release": "https://github.com/effectified/packages/releases/download/nodemailer-v10.6.1+6/effectified-nodemailer-10.6.1+6.tgz",
-    "tag": "nodemailer-v10.6.1+6"
+    "release": "https://github.com/effectified/packages/releases/download/nodemailer-v10.6.2/effectified-nodemailer-10.6.2.tgz",
+    "tag": "nodemailer-v10.6.2"
   },
   "tests": 7,
   "examples": [
