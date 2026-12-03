@@ -1,6 +1,6 @@
 {
   "name": "@effectified/bullmq",
-  "version": "6.7.10+5",
+  "version": "6.7.11",
   "description": "bullmq in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged",
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,7 @@
     "test": "vitest --run --passWithNoTests"
   },
   "dependencies": {
-    "bullmq": "6.7.10"
+    "bullmq": "6.7.11"
   },
   "peerDependencies": {
     "effect": "~4.1.5"
@@ -36,7 +36,7 @@
   },
   "effectified": {
     "engine": "0.4.0",
-    "upstream": "bullmq@6.7.10",
-    "types": "bullmq@6.7.10"
+    "upstream": "bullmq@6.7.11",
+    "types": "bullmq@6.7.11"
   }
 }

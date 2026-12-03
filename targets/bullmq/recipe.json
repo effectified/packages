@@ -1,20 +1,98 @@
 {
 	"$schema": "https://effectified.dev/schema/recipe.json",
 	"package": "bullmq",
-	"version": "6.7.10",
+	"version": "6.7.11",
 	"types": {
 		"from": "bundled",
 		"package": "bullmq",
-		"version": "6.7.10"
+		"version": "6.7.11"
 	},
 	"name": "@effectified/bullmq",
 	"prefix": "Bullmq",
-	"tagline": "generic constructors, typed event payloads as Streams",
 	"exports": [
 		"QueueEvents",
 		"FlowProducer",
 		"Queue",
 		"Worker"
+	],
+	"passthrough": [
+		"BULLMQ_MAJOR_VERSION",
+		"Backoffs",
+		"CONNECTION_CLOSED_ERROR_MSG",
+		"ChildCommand",
+		"ClientType",
+		"ConnectionClosedError",
+		"DEFAULT_SCHEMA",
+		"DELAYED_ERROR",
+		"DELAY_TIME_1",
+		"DELAY_TIME_5",
+		"DelayedError",
+		"ErrorCode",
+		"LATEST_SCHEMA_VERSION",
+		"LEGACY_REPEATABLE_JOBS_MIGRATION_URL",
+		"MIGRATION_ADVISORY_LOCK_KEY",
+		"MINIMUM_POSTGRES_VERSION",
+		"MetricNames",
+		"MetricsTime",
+		"PRIORITY_LIMIT",
+		"ParentCommand",
+		"QUEUE_EVENT_SUFFIX",
+		"QueueKeys",
+		"RATE_LIMIT_ERROR",
+		"RECOMMENDED_POSTGRES_VERSION",
+		"RELAY_LAYOUT_VERSION",
+		"RELAY_MINIMUM_REDIS_VERSION",
+		"RateLimitError",
+		"RelayError",
+		"RelayErrorCode",
+		"SchemaMigrationRequiredError",
+		"SchemaVersionMismatchError",
+		"SpanKind",
+		"TelemetryAttributes",
+		"UNRECOVERABLE_ERROR",
+		"UnrecoverableError",
+		"UnsupportedPostgresVersionError",
+		"WAITING_CHILDREN_ERROR",
+		"WAITING_ERROR",
+		"WaitingChildrenError",
+		"WaitingError",
+		"array2obj",
+		"checkRelayResult",
+		"clientCommandMessageReg",
+		"createIORedisClient",
+		"decreaseMaxListeners",
+		"defaultRepeatStrategy",
+		"errorObject",
+		"errorToJSON",
+		"forwardConnectionError",
+		"getDefaultBackendFactory",
+		"getLegacyRepeatableJobError",
+		"getNextMillis",
+		"getParentKey",
+		"hasLegacyRepeatableKeyShape",
+		"increaseMaxListeners",
+		"invertObject",
+		"isEmpty",
+		"isIRedisClient",
+		"isLegacyRepeatableJobKey",
+		"isNotConnectionError",
+		"isPgPool",
+		"isRedisCluster",
+		"isRedisInstance",
+		"isRedisVersionLowerThan",
+		"lengthInUtf8Bytes",
+		"objectToFlatArray",
+		"optsDecodeMap",
+		"optsEncodeMap",
+		"parseObjectValues",
+		"quoteSchemaName",
+		"randomUUID",
+		"raw2NextJobData",
+		"removeUndefinedFields",
+		"toString",
+		"tryCatch",
+		"withBackend",
+		"withDetachedContext"
 	],
 	"handles": {
 		"QueueEvents": {
@@ -150,21 +228,6 @@
 		}
 	],
 	"methods": {},
-	"brands": {
-		"JobId": [
-			"Job.id",
-			"Queue.addJobLog(0)",
-			"Queue.getJob(0)",
-			"Queue.getJobLogs(0)",
-			"Queue.getJobState(0)",
-			"Queue.remove(0)",
-			"Queue.updateJobProgress(0)",
-			"Worker.cancelJob(0)"
-		],
-		"WorkerId": [
-			"Worker.id"
-		]
-	},
 	"derived": [
 		"FlowProducer",
 		"FlowProducer.off",
@@ -193,6 +256,25 @@
 	"testDependencies": {
 		"ioredis": "6.1.0"
 	},
+	"tagline": "generic constructors, typed event payloads as Streams",
+	"unlifted": [
+		"QueueEvents.emit"
+	],
+	"brands": {
+		"JobId": [
+			"Job.id",
+			"Queue.addJobLog(0)",
+			"Queue.getJob(0)",
+			"Queue.getJobLogs(0)",
+			"Queue.getJobState(0)",
+			"Queue.remove(0)",
+			"Queue.updateJobProgress(0)",
+			"Worker.cancelJob(0)"
+		],
+		"WorkerId": [
+			"Worker.id"
+		]
+	},
 	"borrowed": [
 		"FlowProducer.off",
 		"FlowProducer.on",
@@ -213,6 +295,13 @@
 			"question": "Which exported functions and classes does the facade offer?",
 			"answer": "QueueEvents, FlowProducer, Queue, Worker",
 			"why": "the exports the package README calls",
+			"by": "engine"
+		},
+		{
+			"id": "passthrough",
+			"question": "Which of upstream's values does the facade re-export as they are? (\"none\" for none)",
+			"answer": "BULLMQ_MAJOR_VERSION, Backoffs, CONNECTION_CLOSED_ERROR_MSG, ChildCommand, ClientType, ConnectionClosedError, DEFAULT_SCHEMA, DELAYED_ERROR, DELAY_TIME_1, DELAY_TIME_5, DelayedError, ErrorCode, LATEST_SCHEMA_VERSION, LEGACY_REPEATABLE_JOBS_MIGRATION_URL, MIGRATION_ADVISORY_LOCK_KEY, MINIMUM_POSTGRES_VERSION, MetricNames, MetricsTime, PRIORITY_LIMIT, ParentCommand, QUEUE_EVENT_SUFFIX, QueueKeys, RATE_LIMIT_ERROR, RECOMMENDED_POSTGRES_VERSION, RELAY_LAYOUT_VERSION, RELAY_MINIMUM_REDIS_VERSION, RateLimitError, RelayError, RelayErrorCode, SchemaMigrationRequiredError, SchemaVersionMismatchError, SpanKind, TelemetryAttributes, UNRECOVERABLE_ERROR, UnrecoverableError, UnsupportedPostgresVersionError, WAITING_CHILDREN_ERROR, WAITING_ERROR, WaitingChildrenError, WaitingError, array2obj, checkRelayResult, clientCommandMessageReg, createIORedisClient, decreaseMaxListeners, defaultRepeatStrategy, errorObject, errorToJSON, forwardConnectionError, getDefaultBackendFactory, getLegacyRepeatableJobError, getNextMillis, getParentKey, hasLegacyRepeatableKeyShape, increaseMaxListeners, invertObject, isEmpty, isIRedisClient, isLegacyRepeatableJobKey, isNotConnectionError, isPgPool, isRedisCluster, isRedisInstance, isRedisVersionLowerThan, lengthInUtf8Bytes, objectToFlatArray, optsDecodeMap, optsEncodeMap, parseObjectValues, quoteSchemaName, randomUUID, raw2NextJobData, removeUndefinedFields, toString, tryCatch, withBackend, withDetachedContext",
+			"why": "constants, synchronous functions that make no handle, and classes with nothing async, streamed, reported through a callback or released",
 			"by": "engine"
 		},
 		{
@@ -247,7 +336,7 @@
 			"id": "handles.Queue.release",
 			"question": "Which method releases a Queue, so acquiring one opens a scope? (\"none\" keeps it unscoped)",
 			"answer": "close",
-			"why": "its release methods are disconnect, close",
+			"why": "its release methods are close, disconnect",
 			"by": "engine"
 		},
 		{
@@ -307,22 +396,25 @@
 			"by": "agent"
 		},
 		{
+			"id": "secrets",
+			"question": "Which arguments carry secrets (passwords, tokens, keys), taken also as `Redacted`? (`secrets`: `<call>` -> `<index>.<property>...`)",
+			"answer": "none",
+			"why": "the engine does not read option shapes: name each secret upstream's options and README document, and exclude each property where upstream keeps one in another shape than it was given",
+			"by": "engine"
+		},
+		{
+			"id": "untraced",
+			"question": "Which calls run on a per-item hot path, without a span? (`untraced`)",
+			"answer": "none",
+			"why": "every Effect and Stream is traced as `<Handle>.<method>` unless a call runs per item (per row, per frame)",
+			"by": "engine"
+		},
+		{
 			"id": "borrowed",
 			"question": "Which methods return a releasable handle the facade does not own (a lookup of one upstream already holds, the receiver itself, a handle the receiver holds), which it wraps without its release methods and never releases? (`<Handle>.<method>`, \"none\" for none)",
 			"answer": "FlowProducer.off, FlowProducer.on, FlowProducer.once, Queue.off, Queue.on, Queue.once, QueueEvents.off, QueueEvents.on, QueueEvents.once, Worker.off, Worker.on, Worker.once",
 			"why": "`on`, `off` and `once` return `this` (bullmq's typed emitters declare `this`): the chained result is the queue, worker, flow producer or queue events object the caller acquired, whose scope releases it, so it is borrowed and has no `close`. No other method of bullmq returns a releasable handle",
 			"by": "agent"
-		},
-		{
-			"id": "revision",
-			"question": "Which revision of this upstream version is the facade?",
-			"answer": "5",
-			"why": "engine 0.4.0: every Effect traced as `<Handle>.<method>` (Effect.fn: a span and a stack frame per call), a value upstream may not have as an Option, errors branded with upstream's codes as a `reason` union (Effect.catchReason) and `Failure` as the Schema of all of them, facades Equal by their upstream object, releases traced and a failed one logged, upstream's types re-exported by name and its plain values as they are, and the facade held to @effect/tsgo and the GritQL idioms; job and worker ids branded (JobId, WorkerId); after its re-check: `Job.toJSON` left to `.upstream` (`Job.asJSON` stays); `on`, `off` and `once` return a borrowed handle, without `close` or `disconnect`; a facade serialises and prints as its handle's name whatever upstream's own toJSON or toString show (neither wrapped), a handle it did not acquire has no release method, a secret's value is scrubbed from failures, the release is registered before a handle is wrapped, a release that fails as its scope closes is logged, and every entry point of the built facade imports in Node; after its third fix round: upstream's failure is kept only as a `Redacted` cause, never copied, walked or printed (`Redacted.value(error.cause)` reaches it), and an error's message and declared string fields are scrubbed of each secret of four characters or more given to the call, its codes never; `on`, `off` and `once`, which return `this`, are listed as borrowed in the recipe; after its sixth fix round: every failure of a stream's iteration is classified with the call's secrets (its iterator's making, each step, a step it cannot read), an acquired handle is released once by the scope (one a list holds twice, or one two calls hand back), and the facade checks that what each member gives agrees between its type and the runtime (`CheckedGives`); `Queue.getJob` and the job lists (`getActive`, `getCompleted`, `getDelayed`, `getFailed`, `getJobs`, `getPrioritized`, `getWaiting`, `getWaitingChildren`) give Job facades, as their types said (bullmq's `JobBase<T>` is a `Job`), where the run time gave bullmq's raw jobs; after its release checks: the scope releases what it acquired when it closes, whatever the user did with it (a user's own call of a release reaches upstream and changes nothing the scope does; the scope's later release that fails is logged as a warning), and an interrupted acquisition aborts upstream's call, waits for it and leaves what it gave to the scope, as Effect's `acquireRelease` does",
-			"by": "agent"
 		}
-	],
-	"unlifted": [
-		"QueueEvents.emit"
-	],
-	"revision": 5
+	]
 }
