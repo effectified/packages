@@ -1,6 +1,11 @@
 {
-	"files": 191,
+	"files": 192,
 	"errorClasses": [
+		{
+			"name": "SuppressedErrorPolyfill",
+			"base": "Error",
+			"thrown": 0
+		},
 		{
 			"name": "PuppeteerError",
 			"base": "Error",
@@ -24,7 +29,7 @@
 		{
 			"name": "UnsupportedOperation",
 			"base": "PuppeteerError",
-			"thrown": 76
+			"thrown": 79
 		},
 		{
 			"name": "TargetCloseError",
@@ -34,11 +39,6 @@
 		{
 			"name": "ConnectionClosedError",
 			"base": "ProtocolError",
-			"thrown": 0
-		},
-		{
-			"name": "SuppressedErrorPolyfill",
-			"base": "Error",
 			"thrown": 0
 		},
 		{
