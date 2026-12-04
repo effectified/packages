@@ -7,17 +7,17 @@
   "description": "bullmq in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged",
   "upstream": {
     "package": "bullmq",
-    "version": "6.7.10",
+    "version": "6.7.12",
     "npm": "https://www.npmjs.com/package/bullmq"
   },
-  "version": "6.7.10+5",
+  "version": "6.7.12",
   "engine": "0.4.0",
   "page": "https://effectified.dev/bullmq",
   "source": "https://github.com/effectified/packages/tree/main/targets/bullmq",
   "install": {
     "latest": "https://effectified.dev/bullmq.tgz",
-    "release": "https://github.com/effectified/packages/releases/download/bullmq-v6.7.10+5/effectified-bullmq-6.7.10+5.tgz",
-    "tag": "bullmq-v6.7.10+5"
+    "release": "https://github.com/effectified/packages/releases/download/bullmq-v6.7.12/effectified-bullmq-6.7.12.tgz",
+    "tag": "bullmq-v6.7.12"
   },
   "tests": 3,
   "examples": [

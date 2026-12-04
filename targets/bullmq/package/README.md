@@ -12,7 +12,7 @@ npm install --allow-remote=all https://effectified.dev/bullmq.tgz effect
 bun add https://effectified.dev/bullmq.tgz effect
 ```
 
-`https://effectified.dev/bullmq.tgz` always installs the newest release. This one is 6.7.10+5, for bullmq 6.7.10; to pin it, install https://github.com/effectified/packages/releases/download/bullmq-v6.7.10+5/effectified-bullmq-6.7.10+5.tgz.
+`https://effectified.dev/bullmq.tgz` always installs the newest release. This one is 6.7.12, for bullmq 6.7.12; to pin it, install https://github.com/effectified/packages/releases/download/bullmq-v6.7.12/effectified-bullmq-6.7.12.tgz.
 
 ## Examples
 
