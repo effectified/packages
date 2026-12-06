@@ -1,10 +1,10 @@
 {
 	"package": "simple-git",
-	"version": "4.1.0",
+	"version": "4.2.0",
 	"types": {
 		"from": "bundled",
 		"package": "simple-git",
-		"version": "4.1.0"
+		"version": "4.2.0"
 	},
 	"entry": "named",
 	"exports": [
@@ -435,6 +435,7 @@
 						"trailingCallback": false,
 						"returns": "GitGrepQuery",
 						"handle": "GitGrepQuery",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -453,6 +454,7 @@
 						"trailingCallback": false,
 						"returns": "GitGrepQuery",
 						"handle": "GitGrepQuery",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -1514,6 +1516,7 @@
 						"trailingCallback": false,
 						"returns": "SimpleGit",
 						"handle": "SimpleGit",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -1715,6 +1718,24 @@
 						]
 					}
 				],
+				"emptyTreeCommit": [
+					{
+						"parameters": [
+							{
+								"name": "callback",
+								"type": "SimpleGitTaskCallback<string> | undefined",
+								"optional": true,
+								"rest": false
+							}
+						],
+						"trailingCallback": true,
+						"returns": "Response<string>",
+						"resolves": "string",
+						"traits": [
+							"async"
+						]
+					}
+				],
 				"env": [
 					{
 						"parameters": [
@@ -1734,6 +1755,7 @@
 						"trailingCallback": false,
 						"returns": "SimpleGit",
 						"handle": "SimpleGit",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -1750,6 +1772,7 @@
 						"trailingCallback": false,
 						"returns": "SimpleGit",
 						"handle": "SimpleGit",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -3858,6 +3881,7 @@
 						"trailingCallback": true,
 						"returns": "SimpleGit",
 						"handle": "SimpleGit",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]

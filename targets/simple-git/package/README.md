@@ -12,7 +12,7 @@ npm install --allow-remote=all https://effectified.dev/simple-git.tgz effect
 bun add https://effectified.dev/simple-git.tgz effect
 ```
 
-`https://effectified.dev/simple-git.tgz` always installs the newest release. This one is 4.1.0+6, for simple-git 4.1.0; to pin it, install https://github.com/effectified/packages/releases/download/simple-git-v4.1.0+6/effectified-simple-git-4.1.0+6.tgz.
+`https://effectified.dev/simple-git.tgz` always installs the newest release. This one is 4.2.0, for simple-git 4.2.0; to pin it, install https://github.com/effectified/packages/releases/download/simple-git-v4.2.0/effectified-simple-git-4.2.0.tgz.
 
 ## Examples
 
@@ -70,8 +70,6 @@ From `test/facade.test.ts`.
 
 Exports: `refName`, `remoteUrl`, `grepQueryBuilder`, `simpleGit`.
 
-Services: `SimpleGitService` (a `SimpleGit`, from `simpleGit`).
-
 | Error | From | Reasons |
 |---|---|---|
 | `GitConstructError` | `GitConstructError` | – |
@@ -85,7 +83,7 @@ Services: `SimpleGitService` (a `SimpleGit`, from `simpleGit`).
 |---|---|---|---|---|---|
 | `TemplateValue` | – | – | – | – | – |
 | `GitGrepQuery` | – | – | – | – | – |
-| `SimpleGit` | `add`, `addAnnotatedTag`, `addConfig`, `addRemote`, `addTag`, `applyPatch`, `binaryCatFile`, `branch`, `branchLocal`, `catFile`, `checkIgnore`, `checkIsRepo`, `checkout`, `checkoutBranch`, `checkoutLatestTag`, `checkoutLocalBranch`, `clean`, `clone`, `cmd`, `commit`, `countObjects`, `cwd`, `deleteLocalBranch`, `deleteLocalBranches`, `diff`, `diffSummary`, `exec`, `fetch`, `firstCommit`, `getConfig`, `getRemotes`, `grep`, `hashObject`, `init`, `interpretTrailers`, `listConfig`, `listRemote`, `log`, `merge`, `mergeFromTo`, `mirror`, `mv`, `pull`, `push`, `pushTags`, `raw`, `rebase`, `remote`, `removeRemote`, `reset`, `revert`, `revparse`, `rm`, `rmKeepLocal`, `show`, `showBuffer`, `stash`, `stashList`, `status`, `subModule`, `submoduleAdd`, `submoduleInit`, `submoduleUpdate`, `tag`, `tags`, `updateServerInfo`, `version` | – | – | – | – |
+| `SimpleGit` | `add`, `addAnnotatedTag`, `addConfig`, `addRemote`, `addTag`, `applyPatch`, `binaryCatFile`, `branch`, `branchLocal`, `catFile`, `checkIgnore`, `checkIsRepo`, `checkout`, `checkoutBranch`, `checkoutLatestTag`, `checkoutLocalBranch`, `clean`, `clone`, `cmd`, `commit`, `countObjects`, `cwd`, `deleteLocalBranch`, `deleteLocalBranches`, `diff`, `diffSummary`, `emptyTreeCommit`, `exec`, `fetch`, `firstCommit`, `getConfig`, `getRemotes`, `grep`, `hashObject`, `init`, `interpretTrailers`, `listConfig`, `listRemote`, `log`, `merge`, `mergeFromTo`, `mirror`, `mv`, `pull`, `push`, `pushTags`, `raw`, `rebase`, `remote`, `removeRemote`, `reset`, `revert`, `revparse`, `rm`, `rmKeepLocal`, `show`, `showBuffer`, `stash`, `stashList`, `status`, `subModule`, `submoduleAdd`, `submoduleInit`, `submoduleUpdate`, `tag`, `tags`, `updateServerInfo`, `version` | – | – | – | – |
 | `StatusResult` | – | – | – | – | – |
 
 ## For agents
