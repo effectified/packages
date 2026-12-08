@@ -7,7 +7,7 @@ description: Write Effect code that uses simple-git through @effectified/simple-
 
 Chainable thenables, generics kept.
 
-simple-git in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged. Generated from simple-git's own types (this copy: 4.1.0+6, for simple-git 4.1.0), so its types are upstream's and a call the facade does not change behaves as upstream documents.
+simple-git in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged. Generated from simple-git's own types (this copy: 4.2.2, for simple-git 4.2.2), so its types are upstream's and a call the facade does not change behaves as upstream documents.
 
 ## Install
 
@@ -19,7 +19,6 @@ pnpm add https://effectified.dev/simple-git.tgz effect
 
 - Import from `@effectified/simple-git`, not from `simple-git`. simple-git's types are re-exported by their own names (`import type { ... } from "@effectified/simple-git"`), and all of it is `Upstream`.
 - An async call returns an `Effect`, traced as `<Handle>.<method>` (a span and a stack frame per call, as `Effect.fn`): run it with `yield*` inside `Effect.gen` or your own `Effect.fn`. An async iterable is a `Stream`; a handle a call returns is a facade too. A synchronous call stays synchronous (a builder chain stays a chain).
-- Services: `SimpleGitService` (a `SimpleGit`). Provide one at the program's edge with `<Service>.layer(<acquiring Effect>)` and read it with `yield* <Service>`.
 - Failures are branded `Schema.TaggedError`s: `GitConstructError`, `GitPluginError`, `GitResponseError`, `TaskConfigurationError`, `GitError`, and `SimpleGitError` for any other failure. Handle one with `Effect.catchTag("<Tag>", ...)`; each carries `operation` (`"<Handle>.<method>"`), `message`, upstream's `code` when it has one, the fields upstream's error declares, and upstream's failure as `cause`, `Redacted` (`Redacted.value(error.cause)`), printed nowhere. `Failure` is the Schema of every one: `Failure.match(error, { <Tag>: ... })`, `Failure.guards.<Tag>(value)`.
 - `SimpleGitError` carries `reason`, upstream's code as a tagged union (`EPIPE`, `ERROR`...): pick one with `Effect.catchReason("SimpleGitError", "EPIPE", (reason, error) => ...)`.
 - Two facades of one upstream object are `Equal` and hash alike: use them as keys of a `HashMap` or `HashSet`.
@@ -81,8 +80,6 @@ From `test/facade.test.ts`.
 
 Exports: `refName`, `remoteUrl`, `grepQueryBuilder`, `simpleGit`.
 
-Services: `SimpleGitService` (a `SimpleGit`, from `simpleGit`).
-
 | Error | From | Reasons |
 |---|---|---|
 | `GitConstructError` | `GitConstructError` | – |
@@ -96,7 +93,7 @@ Services: `SimpleGitService` (a `SimpleGit`, from `simpleGit`).
 |---|---|---|---|---|---|
 | `TemplateValue` | – | – | – | – | – |
 | `GitGrepQuery` | – | – | – | – | – |
-| `SimpleGit` | `add`, `addAnnotatedTag`, `addConfig`, `addRemote`, `addTag`, `applyPatch`, `binaryCatFile`, `branch`, `branchLocal`, `catFile`, `checkIgnore`, `checkIsRepo`, `checkout`, `checkoutBranch`, `checkoutLatestTag`, `checkoutLocalBranch`, `clean`, `clone`, `cmd`, `commit`, `countObjects`, `cwd`, `deleteLocalBranch`, `deleteLocalBranches`, `diff`, `diffSummary`, `exec`, `fetch`, `firstCommit`, `getConfig`, `getRemotes`, `grep`, `hashObject`, `init`, `interpretTrailers`, `listConfig`, `listRemote`, `log`, `merge`, `mergeFromTo`, `mirror`, `mv`, `pull`, `push`, `pushTags`, `raw`, `rebase`, `remote`, `removeRemote`, `reset`, `revert`, `revparse`, `rm`, `rmKeepLocal`, `show`, `showBuffer`, `stash`, `stashList`, `status`, `subModule`, `submoduleAdd`, `submoduleInit`, `submoduleUpdate`, `tag`, `tags`, `updateServerInfo`, `version` | – | – | – | – |
+| `SimpleGit` | `add`, `addAnnotatedTag`, `addConfig`, `addRemote`, `addTag`, `applyPatch`, `binaryCatFile`, `branch`, `branchLocal`, `catFile`, `checkIgnore`, `checkIsRepo`, `checkout`, `checkoutBranch`, `checkoutLatestTag`, `checkoutLocalBranch`, `clean`, `clone`, `cmd`, `commit`, `countObjects`, `cwd`, `deleteLocalBranch`, `deleteLocalBranches`, `diff`, `diffSummary`, `emptyTreeCommit`, `exec`, `fetch`, `firstCommit`, `getConfig`, `getRemotes`, `grep`, `hashObject`, `init`, `interpretTrailers`, `listConfig`, `listRemote`, `log`, `merge`, `mergeFromTo`, `mirror`, `mv`, `pull`, `push`, `pushTags`, `raw`, `rebase`, `remote`, `removeRemote`, `reset`, `revert`, `revparse`, `rm`, `rmKeepLocal`, `show`, `showBuffer`, `stash`, `stashList`, `status`, `subModule`, `submoduleAdd`, `submoduleInit`, `submoduleUpdate`, `tag`, `tags`, `updateServerInfo`, `version` | – | – | – | – |
 | `StatusResult` | – | – | – | – | – |
 
 More: https://effectified.dev/simple-git

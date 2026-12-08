@@ -7,17 +7,17 @@
   "description": "simple-git in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged",
   "upstream": {
     "package": "simple-git",
-    "version": "4.1.0",
+    "version": "4.2.2",
     "npm": "https://www.npmjs.com/package/simple-git"
   },
-  "version": "4.1.0+6",
+  "version": "4.2.2",
   "engine": "0.4.0",
   "page": "https://effectified.dev/simple-git",
   "source": "https://github.com/effectified/packages/tree/main/targets/simple-git",
   "install": {
     "latest": "https://effectified.dev/simple-git.tgz",
-    "release": "https://github.com/effectified/packages/releases/download/simple-git-v4.1.0+6/effectified-simple-git-4.1.0+6.tgz",
-    "tag": "simple-git-v4.1.0+6"
+    "release": "https://github.com/effectified/packages/releases/download/simple-git-v4.2.2/effectified-simple-git-4.2.2.tgz",
+    "tag": "simple-git-v4.2.2"
   },
   "tests": 3,
   "examples": [
@@ -44,13 +44,7 @@
       "grepQueryBuilder",
       "simpleGit"
     ],
-    "services": [
-      {
-        "name": "SimpleGitService",
-        "handle": "SimpleGit",
-        "acquire": "simpleGit"
-      }
-    ],
+    "services": [],
     "errors": [
       {
         "tag": "GitConstructError",
@@ -134,6 +128,7 @@
           "deleteLocalBranches",
           "diff",
           "diffSummary",
+          "emptyTreeCommit",
           "exec",
           "fetch",
           "firstCommit",
