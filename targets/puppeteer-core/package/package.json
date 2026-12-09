@@ -1,6 +1,6 @@
 {
   "name": "@effectified/puppeteer-core",
-  "version": "25.19.0+6",
+  "version": "26.1.0",
   "description": "puppeteer-core in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged",
   "type": "module",
   "license": "MIT",
@@ -23,7 +23,7 @@
   "dependencies": {
     "devtools-protocol": "0.0.1724436",
     "typed-query-selector": "^2.12.3",
-    "puppeteer-core": "25.19.0"
+    "puppeteer-core": "26.1.0"
   },
   "peerDependencies": {
     "effect": "~4.1.5"
@@ -37,7 +37,7 @@
   },
   "effectified": {
     "engine": "0.4.0",
-    "upstream": "puppeteer-core@25.19.0",
-    "types": "puppeteer-core@25.19.0"
+    "upstream": "puppeteer-core@26.1.0",
+    "types": "puppeteer-core@26.1.0"
   }
 }

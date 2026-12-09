@@ -12,7 +12,7 @@ npm install --allow-remote=all https://effectified.dev/puppeteer-core.tgz effect
 bun add https://effectified.dev/puppeteer-core.tgz effect
 ```
 
-`https://effectified.dev/puppeteer-core.tgz` always installs the newest release. This one is 25.19.0+6, for puppeteer-core 25.19.0; to pin it, install https://github.com/effectified/packages/releases/download/puppeteer-core-v25.19.0+6/effectified-puppeteer-core-25.19.0+6.tgz.
+`https://effectified.dev/puppeteer-core.tgz` always installs the newest release. This one is 26.1.0, for puppeteer-core 26.1.0; to pin it, install https://github.com/effectified/packages/releases/download/puppeteer-core-v26.1.0/effectified-puppeteer-core-26.1.0.tgz.
 
 ## Examples
 
@@ -71,6 +71,8 @@ Exports: `launch`.
 
 Services: `PuppeteerBrowser` (a `Browser`, from `launch`).
 
+Brands: `BrowserContextId` (`BrowserContext.id`); `ExtensionId` (`Extension.id`).
+
 | Error | From | Reasons |
 |---|---|---|
 | `ConnectionClosedError` | `ConnectionClosedError` | – |
@@ -82,10 +84,11 @@ Services: `PuppeteerBrowser` (a `Browser`, from `launch`).
 
 | Handle | Effects | Of an `Option` | Streams | Events | Released by |
 |---|---|---|---|---|---|
-| `Browser` | `addScreen`, `close`, `cookies`, `createBrowserContext`, `deleteCookie`, `deleteMatchingCookies`, `disconnect`, `extensions`, `getPWAState`, `getWindowBounds`, `installExtension`, `installPWA`, `launchPWA`, `newPage`, `pages`, `removeScreen`, `restrictNetwork`, `screens`, `setCookie`, `setPermission`, `setWindowBounds`, `uninstallExtension`, `uninstallPWA`, `userAgent`, `version`, `waitForTarget` | – | – | – | `close` |
+| `Browser` | `addScreen`, `close`, `cookies`, `createBrowserContext`, `deleteCookie`, `deleteMatchingCookies`, `disconnect`, `extensions`, `getPWAState`, `getWindowBounds`, `installExtension`, `installPWA`, `launchPWA`, `newPage`, `pages`, `removeScreen`, `restrictNetwork`, `screens`, `setCookie`, `setPermission`, `setWindowBounds`, `uninstallExtension`, `uninstallPWA`, `userAgent`, `version`, `visualizeInput`, `waitForTarget` | – | – | – | `close` |
 | `BrowserContext` | `clearPermissionOverrides`, `close`, `cookies`, `deleteCookie`, `deleteMatchingCookies`, `newPage`, `overridePermissions`, `pages`, `setCookie`, `setPermission`, `waitForTarget` | – | – | – | `close` |
-| `Page` | `$`, `$$`, `$$eval`, `$eval`, `addScriptTag`, `addStyleTag`, `authenticate`, `bringToFront`, `captureHeapSnapshot`, `click`, `close`, `content`, `cookies`, `createCDPSession`, `createPDFStream`, `deleteCookie`, `emulate`, `emulateCPUThrottling`, `emulateFocusedPage`, `emulateIdleState`, `emulateLocale`, `emulateMediaFeatures`, `emulateMediaType`, `emulateNetworkConditions`, `emulateTimezone`, `emulateVisionDeficiency`, `evaluate`, `evaluateHandle`, `evaluateOnNewDocument`, `exposeFunction`, `focus`, `goBack`, `goForward`, `goto`, `hasDevTools`, `hover`, `metrics`, `openDevTools`, `pdf`, `queryObjects`, `record`, `reload`, `removeExposedFunction`, `removeScriptToEvaluateOnNewDocument`, `resize`, `screencast`, `screenshot`, `select`, `setBypassCSP`, `setBypassServiceWorker`, `setCacheEnabled`, `setContent`, `setCookie`, `setDragInterception`, `setExtraHTTPHeaders`, `setGeolocation`, `setJavaScriptEnabled`, `setOfflineMode`, `setRequestInterception`, `setUserAgent`, `setViewport`, `tabInfo`, `tap`, `title`, `triggerExtensionAction`, `type`, `waitForDevicePrompt`, `waitForFileChooser`, `waitForFrame`, `waitForFunction`, `waitForNavigation`, `waitForNetworkIdle`, `waitForRequest`, `waitForResponse`, `waitForSelector`, `windowId` | `$`, `goBack`, `goForward`, `goto`, `reload`, `tabInfo`, `waitForNavigation`, `waitForSelector` | – | – | `close` |
+| `Page` | `$`, `$$`, `$$eval`, `$eval`, `addScriptTag`, `addStyleTag`, `authenticate`, `bringToFront`, `captureHeapSnapshot`, `click`, `close`, `content`, `cookies`, `createCDPSession`, `createPDFStream`, `deleteCookie`, `emulate`, `emulateCPUThrottling`, `emulateFocusedPage`, `emulateIdleState`, `emulateLocale`, `emulateMediaFeatures`, `emulateMediaType`, `emulateNetworkConditions`, `emulateTimezone`, `emulateVisionDeficiency`, `evaluate`, `evaluateHandle`, `evaluateOnNewDocument`, `exposeFunction`, `focus`, `goBack`, `goForward`, `goto`, `hasDevTools`, `hover`, `metrics`, `openDevTools`, `pdf`, `queryObjects`, `record`, `reload`, `removeExposedFunction`, `removeScriptToEvaluateOnNewDocument`, `resize`, `screencast`, `screenshot`, `select`, `setBypassCSP`, `setBypassServiceWorker`, `setCacheEnabled`, `setContent`, `setCookie`, `setDragInterception`, `setExtraHTTPHeaders`, `setGeolocation`, `setJavaScriptEnabled`, `setOfflineMode`, `setRequestInterception`, `setUserAgent`, `setViewport`, `tabInfo`, `tap`, `title`, `triggerExtensionAction`, `type`, `visualizeInput`, `waitForDevicePrompt`, `waitForFileChooser`, `waitForFrame`, `waitForFunction`, `waitForNavigation`, `waitForNetworkIdle`, `waitForRequest`, `waitForResponse`, `waitForSelector`, `windowId` | `$`, `goBack`, `goForward`, `goto`, `reload`, `tabInfo`, `waitForNavigation`, `waitForSelector` | – | – | `close` |
 | `Target` | `asPage`, `close`, `createCDPSession`, `page`, `worker` | `page`, `worker` | – | – | `close` |
+| `Extension` | `pages`, `triggerAction`, `workers` | – | – | – | – |
 | `FileChooser` | `accept`, `cancel` | – | – | – | – |
 | `Frame` | `$`, `$$`, `$$eval`, `$eval`, `addScriptTag`, `addStyleTag`, `click`, `content`, `evaluate`, `evaluateHandle`, `focus`, `frameElement`, `goto`, `hover`, `select`, `setContent`, `tap`, `title`, `type`, `waitForFunction`, `waitForNavigation`, `waitForSelector` | `$`, `frameElement`, `goto`, `waitForNavigation`, `waitForSelector` | – | – | – |
 | `CDPSession` | `detach`, `send` | – | – | – | `detach` |

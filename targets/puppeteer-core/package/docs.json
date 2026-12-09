@@ -7,17 +7,17 @@
   "description": "puppeteer-core in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged",
   "upstream": {
     "package": "puppeteer-core",
-    "version": "25.19.0",
+    "version": "26.1.0",
     "npm": "https://www.npmjs.com/package/puppeteer-core"
   },
-  "version": "25.19.0+6",
+  "version": "26.1.0",
   "engine": "0.4.0",
   "page": "https://effectified.dev/puppeteer-core",
   "source": "https://github.com/effectified/packages/tree/main/targets/puppeteer-core",
   "install": {
     "latest": "https://effectified.dev/puppeteer-core.tgz",
-    "release": "https://github.com/effectified/packages/releases/download/puppeteer-core-v25.19.0+6/effectified-puppeteer-core-25.19.0+6.tgz",
-    "tag": "puppeteer-core-v25.19.0+6"
+    "release": "https://github.com/effectified/packages/releases/download/puppeteer-core-v26.1.0/effectified-puppeteer-core-26.1.0.tgz",
+    "tag": "puppeteer-core-v26.1.0"
   },
   "tests": 11,
   "examples": [
@@ -113,6 +113,7 @@
           "uninstallPWA",
           "userAgent",
           "version",
+          "visualizeInput",
           "waitForTarget"
         ],
         "borrowed": [
@@ -239,6 +240,7 @@
           "title",
           "triggerExtensionAction",
           "type",
+          "visualizeInput",
           "waitForDevicePrompt",
           "waitForFileChooser",
           "waitForFrame",
@@ -314,10 +316,24 @@
         "sync": [
           "browser",
           "browserContext",
+          "isUnloaded",
           "opener",
+          "parent",
+          "subtype",
           "type",
           "url"
         ],
+        "events": []
+      },
+      {
+        "name": "Extension",
+        "effects": [
+          "pages",
+          "triggerAction",
+          "workers"
+        ],
+        "streams": [],
+        "sync": [],
         "events": []
       },
       {
@@ -739,6 +755,14 @@
       }
     ],
     "elements": [],
-    "mounts": []
+    "mounts": [],
+    "brands": {
+      "BrowserContextId": [
+        "BrowserContext.id"
+      ],
+      "ExtensionId": [
+        "Extension.id"
+      ]
+    }
   }
 }

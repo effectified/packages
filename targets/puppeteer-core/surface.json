@@ -1,10 +1,10 @@
 {
 	"package": "puppeteer-core",
-	"version": "25.19.0",
+	"version": "26.1.0",
 	"types": {
 		"from": "bundled",
 		"package": "puppeteer-core",
-		"version": "25.19.0"
+		"version": "26.1.0"
 	},
 	"entry": "named",
 	"exports": [
@@ -1395,6 +1395,24 @@
 						]
 					}
 				],
+				"visualizeInput": [
+					{
+						"parameters": [
+							{
+								"name": "options",
+								"type": "InputVisualizationOptions | null",
+								"optional": false,
+								"rest": false
+							}
+						],
+						"trailingCallback": false,
+						"returns": "Promise<void>",
+						"resolves": "void",
+						"traits": [
+							"async"
+						]
+					}
+				],
 				"waitForTarget": [
 					{
 						"parameters": [
@@ -1593,8 +1611,9 @@
 							}
 						],
 						"trailingCallback": false,
-						"returns": "Promise<string>",
-						"resolves": "string",
+						"returns": "Promise<Extension>",
+						"resolves": "Extension",
+						"handle": "Extension",
 						"traits": [
 							"async"
 						]
@@ -1604,8 +1623,8 @@
 					{
 						"parameters": [
 							{
-								"name": "id",
-								"type": "string",
+								"name": "extensionOrId",
+								"type": "string | Extension",
 								"optional": false,
 								"rest": false
 							}
@@ -1769,6 +1788,7 @@
 						"trailingCallback": true,
 						"returns": "Browser",
 						"handle": "Browser",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -1794,6 +1814,7 @@
 						"trailingCallback": true,
 						"returns": "Browser",
 						"handle": "Browser",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -1843,6 +1864,7 @@
 						"trailingCallback": true,
 						"returns": "Browser",
 						"handle": "Browser",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -1878,6 +1900,7 @@
 						"trailingCallback": false,
 						"returns": "Browser",
 						"handle": "Browser",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2145,6 +2168,7 @@
 						"trailingCallback": true,
 						"returns": "BrowserContext",
 						"handle": "BrowserContext",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2170,6 +2194,7 @@
 						"trailingCallback": true,
 						"returns": "BrowserContext",
 						"handle": "BrowserContext",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2219,6 +2244,7 @@
 						"trailingCallback": true,
 						"returns": "BrowserContext",
 						"handle": "BrowserContext",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2254,6 +2280,7 @@
 						"trailingCallback": false,
 						"returns": "BrowserContext",
 						"handle": "BrowserContext",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2442,6 +2469,7 @@
 						"trailingCallback": true,
 						"returns": "CDPSession",
 						"handle": "CDPSession",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2467,6 +2495,7 @@
 						"trailingCallback": true,
 						"returns": "CDPSession",
 						"handle": "CDPSession",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2516,6 +2545,7 @@
 						"trailingCallback": true,
 						"returns": "CDPSession",
 						"handle": "CDPSession",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2551,6 +2581,7 @@
 						"trailingCallback": false,
 						"returns": "CDPSession",
 						"handle": "CDPSession",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2676,6 +2707,7 @@
 						"trailingCallback": true,
 						"returns": "Connection",
 						"handle": "Connection",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2701,6 +2733,7 @@
 						"trailingCallback": true,
 						"returns": "Connection",
 						"handle": "Connection",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2750,6 +2783,7 @@
 						"trailingCallback": true,
 						"returns": "Connection",
 						"handle": "Connection",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -2785,6 +2819,7 @@
 						"trailingCallback": false,
 						"returns": "Connection",
 						"handle": "Connection",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -3779,6 +3814,7 @@
 						"trailingCallback": false,
 						"returns": "ElementHandle<ElementType>",
 						"handle": "ElementHandle",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -3977,6 +4013,7 @@
 						"trailingCallback": true,
 						"returns": "EventEmitter<Events>",
 						"handle": "EventEmitter",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -4002,6 +4039,7 @@
 						"trailingCallback": true,
 						"returns": "EventEmitter<Events>",
 						"handle": "EventEmitter",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -4051,6 +4089,7 @@
 						"trailingCallback": true,
 						"returns": "EventEmitter<Events>",
 						"handle": "EventEmitter",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -4086,6 +4125,7 @@
 						"trailingCallback": false,
 						"returns": "EventEmitter<Events>",
 						"handle": "EventEmitter",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -4918,6 +4958,7 @@
 						"trailingCallback": true,
 						"returns": "Frame",
 						"handle": "Frame",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -4943,6 +4984,7 @@
 						"trailingCallback": true,
 						"returns": "Frame",
 						"handle": "Frame",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -4992,6 +5034,7 @@
 						"trailingCallback": true,
 						"returns": "Frame",
 						"handle": "Frame",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -5027,6 +5070,7 @@
 						"trailingCallback": false,
 						"returns": "Frame",
 						"handle": "Frame",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -5635,6 +5679,7 @@
 						"trailingCallback": false,
 						"returns": "JSHandle<T>",
 						"handle": "JSHandle",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -6250,6 +6295,7 @@
 						"trailingCallback": true,
 						"returns": "Locator<T>",
 						"handle": "Locator",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -6275,6 +6321,7 @@
 						"trailingCallback": true,
 						"returns": "Locator<T>",
 						"handle": "Locator",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -6324,6 +6371,7 @@
 						"trailingCallback": true,
 						"returns": "Locator<T>",
 						"handle": "Locator",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -6359,6 +6407,7 @@
 						"trailingCallback": false,
 						"returns": "Locator<T>",
 						"handle": "Locator",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -8396,6 +8445,24 @@
 						]
 					}
 				],
+				"visualizeInput": [
+					{
+						"parameters": [
+							{
+								"name": "options",
+								"type": "InputVisualizationOptions | null",
+								"optional": false,
+								"rest": false
+							}
+						],
+						"trailingCallback": false,
+						"returns": "Promise<void>",
+						"resolves": "void",
+						"traits": [
+							"async"
+						]
+					}
+				],
 				"openDevTools": [
 					{
 						"parameters": [],
@@ -8467,6 +8534,7 @@
 						"trailingCallback": true,
 						"returns": "Page",
 						"handle": "Page",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -8492,6 +8560,7 @@
 						"trailingCallback": true,
 						"returns": "Page",
 						"handle": "Page",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -8541,6 +8610,7 @@
 						"trailingCallback": true,
 						"returns": "Page",
 						"handle": "Page",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -8576,6 +8646,7 @@
 						"trailingCallback": false,
 						"returns": "Page",
 						"handle": "Page",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -8841,10 +8912,9 @@
 					{
 						"parameters": [],
 						"trailingCallback": false,
-						"returns": "Promise<Extension | null>",
-						"resolves": "Extension | null",
+						"returns": "Extension | null",
 						"traits": [
-							"async"
+							"sync"
 						]
 					}
 				],
@@ -9270,6 +9340,36 @@
 							"async"
 						]
 					}
+				],
+				"subtype": [
+					{
+						"parameters": [],
+						"trailingCallback": false,
+						"returns": "string | undefined",
+						"traits": [
+							"sync"
+						]
+					}
+				],
+				"isUnloaded": [
+					{
+						"parameters": [],
+						"trailingCallback": false,
+						"returns": "boolean",
+						"traits": [
+							"sync"
+						]
+					}
+				],
+				"parent": [
+					{
+						"parameters": [],
+						"trailingCallback": false,
+						"returns": "Target | undefined",
+						"traits": [
+							"sync"
+						]
+					}
 				]
 			},
 			"properties": {},
@@ -9445,6 +9545,7 @@
 						"trailingCallback": true,
 						"returns": "WebMCP",
 						"handle": "WebMCP",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9470,6 +9571,7 @@
 						"trailingCallback": true,
 						"returns": "WebMCP",
 						"handle": "WebMCP",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9519,6 +9621,7 @@
 						"trailingCallback": true,
 						"returns": "WebMCP",
 						"handle": "WebMCP",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9554,6 +9657,7 @@
 						"trailingCallback": false,
 						"returns": "WebMCP",
 						"handle": "WebMCP",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9623,6 +9727,7 @@
 						"trailingCallback": true,
 						"returns": "WebMCPTool",
 						"handle": "WebMCPTool",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9648,6 +9753,7 @@
 						"trailingCallback": true,
 						"returns": "WebMCPTool",
 						"handle": "WebMCPTool",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9697,6 +9803,7 @@
 						"trailingCallback": true,
 						"returns": "WebMCPTool",
 						"handle": "WebMCPTool",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9732,6 +9839,7 @@
 						"trailingCallback": false,
 						"returns": "WebMCPTool",
 						"handle": "WebMCPTool",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9746,6 +9854,9 @@
 					"type": "string"
 				},
 				"inputSchema": {
+					"type": "object | undefined"
+				},
+				"outputSchema": {
 					"type": "object | undefined"
 				},
 				"annotations": {
@@ -9907,6 +10018,7 @@
 						"trailingCallback": true,
 						"returns": "WebWorker",
 						"handle": "WebWorker",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9932,6 +10044,7 @@
 						"trailingCallback": true,
 						"returns": "WebWorker",
 						"handle": "WebWorker",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -9981,6 +10094,7 @@
 						"trailingCallback": true,
 						"returns": "WebWorker",
 						"handle": "WebWorker",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -10016,6 +10130,7 @@
 						"trailingCallback": false,
 						"returns": "WebWorker",
 						"handle": "WebWorker",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -10218,6 +10333,7 @@
 		"HeapSnapshotOptions",
 		"ImageFormat",
 		"InnerParams",
+		"InputVisualizationOptions",
 		"InstallPWAOptions",
 		"InterceptResolutionState",
 		"InternalNetworkConditions",
