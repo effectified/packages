@@ -1,20 +1,32 @@
 {
 	"$schema": "https://effectified.dev/schema/recipe.json",
 	"package": "simple-git",
-	"version": "4.1.0",
+	"version": "4.3.0",
 	"types": {
 		"from": "bundled",
 		"package": "simple-git",
-		"version": "4.1.0"
+		"version": "4.3.0"
 	},
 	"name": "@effectified/simple-git",
 	"prefix": "SimpleGit",
-	"tagline": "chainable thenables, generics kept",
 	"exports": [
 		"refName",
 		"remoteUrl",
 		"grepQueryBuilder",
 		"simpleGit"
+	],
+	"passthrough": [
+		"CheckRepoActions",
+		"CleanOptions",
+		"DiffNameStatus",
+		"GitConfigScope",
+		"GitConstructError",
+		"GitError",
+		"GitPluginError",
+		"GitResponseError",
+		"ResetMode",
+		"TaskConfigurationError",
+		"pathspec"
 	],
 	"handles": {
 		"TemplateValue": {
@@ -64,23 +76,28 @@
 			]
 		}
 	],
-	"services": [
-		{
-			"name": "SimpleGitService",
-			"handle": "SimpleGit",
-			"acquire": "simpleGit"
-		}
-	],
+	"services": [],
 	"methods": {},
 	"derived": [],
-	"revision": 6,
 	"testDependencies": {},
+	"tagline": "chainable thenables, generics kept",
+	"borrowed": [],
+	"typeDependencies": {
+		"@simple-git/argv-parser": "3.0.0"
+	},
 	"decisions": [
 		{
 			"id": "exports",
 			"question": "Which exported functions and classes does the facade offer?",
 			"answer": "refName, remoteUrl, grepQueryBuilder, simpleGit",
-			"why": "the exports the package README calls",
+			"why": "every exported function or class that is async or yields a handle",
+			"by": "engine"
+		},
+		{
+			"id": "passthrough",
+			"question": "Which of upstream's values does the facade re-export as they are? (\"none\" for none)",
+			"answer": "CheckRepoActions, CleanOptions, DiffNameStatus, GitConfigScope, GitConstructError, GitError, GitPluginError, GitResponseError, ResetMode, TaskConfigurationError, pathspec",
+			"why": "constants, synchronous functions that make no handle, and classes with nothing async, streamed, reported through a callback or released",
 			"by": "engine"
 		},
 		{
@@ -154,14 +171,32 @@
 			"by": "agent"
 		},
 		{
-			"id": "revision",
-			"question": "Which revision of this upstream version is the facade?",
-			"answer": "6",
-			"why": "engine 0.4.0: every Effect traced as `<Handle>.<method>` (Effect.fn: a span and a stack frame per call), a value upstream may not have as an Option, errors branded with upstream's codes as a `reason` union (Effect.catchReason) and `Failure` as the Schema of all of them, facades Equal by their upstream object, releases traced and a failed one logged, upstream's types re-exported by name and its plain values as they are, and the facade held to @effect/tsgo and the GritQL idioms; SimpleGit provided as a service (SimpleGitService); after its re-check: a facade serialises and prints as its handle's name whatever upstream's own toJSON or toString show (neither wrapped), a handle it did not acquire has no release method, a secret's value is scrubbed from failures, the release is registered before a handle is wrapped, a release that fails as its scope closes is logged, and every entry point of the built facade imports in Node; after its third fix round: upstream's failure is kept only as a `Redacted` cause, never copied, walked or printed (`Redacted.value(error.cause)` reaches it), and an error's message and declared string fields are scrubbed of each secret of four characters or more given to the call, its codes never; the error fields typed as simple-git's own objects (`config`, `task`, `git`) are carried as `Redacted`; after its sixth fix round: every failure of a stream's iteration is classified with the call's secrets (its iterator's making, each step, a step it cannot read), an acquired handle is released once by the scope (one a list holds twice, or one two calls hand back), and the facade checks that what each member gives agrees between its type and the runtime (`CheckedGives`); after its release checks: the scope releases what it acquired when it closes, whatever the user did with it (a user's own call of a release reaches upstream and changes nothing the scope does; the scope's later release that fails is logged as a warning), and an interrupted acquisition aborts upstream's call, waits for it and leaves what it gave to the scope, as Effect's `acquireRelease` does",
-			"by": "agent"
+			"id": "brands",
+			"question": "Which ids and keys are branded, and where? (`<Brand>: <place>, ...; ...`, places as `brands` says; \"none\" for none)",
+			"answer": "none",
+			"why": "a handle's string `id` and the parameters named `<handle>Id` of the calls the facade offers; fields of results (a message id) are named by an agent",
+			"by": "engine"
+		},
+		{
+			"id": "secrets",
+			"question": "Which arguments carry secrets (passwords, tokens, keys), taken also as `Redacted`? (`secrets`: `<call>` -> `<index>.<property>...`)",
+			"answer": "none",
+			"why": "the engine does not read option shapes: name each secret upstream's options and README document, and exclude each property where upstream keeps one in another shape than it was given",
+			"by": "engine"
+		},
+		{
+			"id": "untraced",
+			"question": "Which calls run on a per-item hot path, without a span? (`untraced`)",
+			"answer": "none",
+			"why": "every Effect and Stream is traced as `<Handle>.<method>` unless a call runs per item (per row, per frame)",
+			"by": "engine"
+		},
+		{
+			"id": "borrowed",
+			"question": "Which methods return a releasable handle the facade does not own (a lookup of one upstream already holds, the receiver itself, a handle the receiver holds), which it wraps without its release methods and never releases? (`<Handle>.<method>`, \"none\" for none)",
+			"answer": "none",
+			"why": "the engine's rule, for a person to confirm (the types cannot tell): a method named after the handle it returns (`page`, `pages`, `asPage`, `waitForTarget`) finds one that exists; a synchronous method returning its own handle's type returns the receiver (`on`, `move`) unless it is named a copy (`clone`, `copy`, `duplicate`), and one returning a type the receiver holds as a property returns that one; any other method returning a releasable handle made it: an Effect acquires it in the caller's scope, and a synchronous call hands the caller its facade, release methods and all; an Effect resolving to a list of them made each (`$$`) unless it is named after them (`pages`), and a synchronous call's list is always borrowed",
+			"by": "engine"
 		}
-	],
-	"typeDependencies": {
-		"@simple-git/argv-parser": "3.0.0"
-	}
+	]
 }
