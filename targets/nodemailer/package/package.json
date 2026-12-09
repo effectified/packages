@@ -1,6 +1,6 @@
 {
   "name": "@effectified/nodemailer",
-  "version": "10.6.1+6",
+  "version": "10.6.6",
   "description": "nodemailer in Effect: its async calls as traced Effects, absent values as Options, its iterables as Streams, its resources scoped, its failures tagged",
   "type": "module",
   "license": "MIT",
@@ -21,7 +21,7 @@
     "test": "vitest --run --passWithNoTests"
   },
   "dependencies": {
-    "nodemailer": "10.6.1"
+    "nodemailer": "10.6.6"
   },
   "peerDependencies": {
     "effect": "~4.1.5"
@@ -35,7 +35,7 @@
   },
   "effectified": {
     "engine": "0.4.0",
-    "upstream": "nodemailer@10.6.1",
-    "types": "nodemailer@10.6.1"
+    "upstream": "nodemailer@10.6.6",
+    "types": "nodemailer@10.6.6"
   }
 }
