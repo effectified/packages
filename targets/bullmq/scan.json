@@ -2,11 +2,6 @@
 	"files": 354,
 	"errorClasses": [
 		{
-			"name": "RelayError",
-			"base": "Error",
-			"thrown": 3
-		},
-		{
 			"name": "UnsupportedPostgresVersionError",
 			"base": "Error",
 			"thrown": 2
@@ -20,6 +15,11 @@
 			"name": "SchemaMigrationRequiredError",
 			"base": "Error",
 			"thrown": 2
+		},
+		{
+			"name": "RelayError",
+			"base": "Error",
+			"thrown": 3
 		},
 		{
 			"name": "ConnectionClosedError",
