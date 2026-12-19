@@ -1,10 +1,10 @@
 {
 	"package": "bullmq",
-	"version": "6.7.10",
+	"version": "6.9.0",
 	"types": {
 		"from": "bundled",
 		"package": "bullmq",
-		"version": "6.7.10"
+		"version": "6.9.0"
 	},
 	"entry": "named",
 	"exports": [
@@ -865,9 +865,15 @@
 								"type": "{ name: N; data: T; opts?: JobsOptions | undefined; }[]",
 								"optional": false,
 								"rest": false
+							},
+							{
+								"name": "onJobAdded",
+								"type": "((job: Job<T, R, N, JobProgress>) => void) | undefined",
+								"optional": true,
+								"rest": false
 							}
 						],
-						"trailingCallback": false,
+						"trailingCallback": true,
 						"returns": "Promise<Job<T, R, N, JobProgress>[]>",
 						"resolves": "Job<T, R, N, JobProgress>[]",
 						"traits": [
@@ -2632,6 +2638,43 @@
 		},
 		{
 			"kind": "function",
+			"name": "createRedisBackendFactory",
+			"signatures": [
+				{
+					"parameters": [
+						{
+							"name": "options",
+							"type": "RedisConnectionFactoryOptions | undefined",
+							"optional": true,
+							"rest": false
+						}
+					],
+					"trailingCallback": false,
+					"returns": "BackendFactory<RedisQueueBackend>",
+					"traits": [
+						"sync"
+					]
+				},
+				{
+					"typeParameters": "B extends RedisQueueBackend",
+					"parameters": [
+						{
+							"name": "options",
+							"type": "RedisBackendFactoryOptions<B>",
+							"optional": false,
+							"rest": false
+						}
+					],
+					"trailingCallback": false,
+					"returns": "BackendFactory<B>",
+					"traits": [
+						"sync"
+					]
+				}
+			]
+		},
+		{
+			"kind": "function",
 			"name": "createRedisBackend",
 			"signatures": [
 				{
@@ -3539,9 +3582,7 @@
 				}
 			},
 			"events": [],
-			"releases": [
-				"release"
-			]
+			"releases": []
 		},
 		"ChildProcessor": {
 			"name": "ChildProcessor",
@@ -4041,9 +4082,15 @@
 								"type": "{ job: JobJson; jobId: string; parentKeyOpts?: ParentKeyOpts | undefined; }[]",
 								"optional": false,
 								"rest": false
+							},
+							{
+								"name": "onJobAdded",
+								"type": "((index: number, id: string) => void) | undefined",
+								"optional": true,
+								"rest": false
 							}
 						],
-						"trailingCallback": false,
+						"trailingCallback": true,
 						"returns": "Promise<string[]>",
 						"resolves": "string[]",
 						"traits": [
@@ -6235,6 +6282,7 @@
 						"trailingCallback": false,
 						"returns": "QueueEvents<ReturnType, B, ConnectionOptionsType>",
 						"handle": "QueueEvents",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -6260,6 +6308,7 @@
 						"trailingCallback": false,
 						"returns": "QueueEvents<ReturnType, B, ConnectionOptionsType>",
 						"handle": "QueueEvents",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -6285,6 +6334,7 @@
 						"trailingCallback": false,
 						"returns": "QueueEvents<ReturnType, B, ConnectionOptionsType>",
 						"handle": "QueueEvents",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7178,6 +7228,7 @@
 						"trailingCallback": true,
 						"returns": "FlowProducer<B, ConnectionOptionsType>",
 						"handle": "FlowProducer",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7203,6 +7254,7 @@
 						"trailingCallback": true,
 						"returns": "FlowProducer<B, ConnectionOptionsType>",
 						"handle": "FlowProducer",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7228,6 +7280,7 @@
 						"trailingCallback": true,
 						"returns": "FlowProducer<B, ConnectionOptionsType>",
 						"handle": "FlowProducer",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7437,6 +7490,7 @@
 						"trailingCallback": true,
 						"returns": "IRedisClient",
 						"handle": "IRedisClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7461,6 +7515,7 @@
 						"trailingCallback": true,
 						"returns": "IRedisClient",
 						"handle": "IRedisClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7485,6 +7540,7 @@
 						"trailingCallback": true,
 						"returns": "IRedisClient",
 						"handle": "IRedisClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7509,6 +7565,7 @@
 						"trailingCallback": true,
 						"returns": "IRedisClient",
 						"handle": "IRedisClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7550,6 +7607,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisClient",
 						"handle": "IRedisClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -7578,6 +7636,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisClient",
 						"handle": "IRedisClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -8313,6 +8372,9 @@
 					}
 				]
 			},
+			"optional": [
+				"nodes"
+			],
 			"properties": {
 				"status": {
 					"type": "string"
@@ -8700,6 +8762,12 @@
 								"name": "jobId",
 								"type": "string",
 								"optional": false,
+								"rest": false
+							},
+							{
+								"name": "token",
+								"type": "string | undefined",
+								"optional": true,
 								"rest": false
 							}
 						],
@@ -10477,6 +10545,7 @@
 						"trailingCallback": true,
 						"returns": "Queue<DataTypeOrJob, DefaultResultType, DefaultNameType, DataType, ResultType, NameType, B, ConnectionOptionsType>",
 						"handle": "Queue",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -10502,6 +10571,7 @@
 						"trailingCallback": true,
 						"returns": "Queue<DataTypeOrJob, DefaultResultType, DefaultNameType, DataType, ResultType, NameType, B, ConnectionOptionsType>",
 						"handle": "Queue",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -10527,6 +10597,7 @@
 						"trailingCallback": true,
 						"returns": "Queue<DataTypeOrJob, DefaultResultType, DefaultNameType, DataType, ResultType, NameType, B, ConnectionOptionsType>",
 						"handle": "Queue",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -12134,6 +12205,7 @@
 						"trailingCallback": true,
 						"returns": "Worker<DataType, ResultType, NameType, B, ProgressType, ConnectionOptionsType>",
 						"handle": "Worker",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -12159,6 +12231,7 @@
 						"trailingCallback": true,
 						"returns": "Worker<DataType, ResultType, NameType, B, ProgressType, ConnectionOptionsType>",
 						"handle": "Worker",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -12184,6 +12257,7 @@
 						"trailingCallback": true,
 						"returns": "Worker<DataType, ResultType, NameType, B, ProgressType, ConnectionOptionsType>",
 						"handle": "Worker",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -12745,9 +12819,15 @@
 								"type": "{ job: JobJson; jobId: string; parentKeyOpts?: ParentKeyOpts | undefined; }[]",
 								"optional": false,
 								"rest": false
+							},
+							{
+								"name": "onJobAdded",
+								"type": "((index: number, id: string) => void) | undefined",
+								"optional": true,
+								"rest": false
 							}
 						],
-						"trailingCallback": false,
+						"trailingCallback": true,
 						"returns": "Promise<string[]>",
 						"resolves": "string[]",
 						"traits": [
@@ -15067,6 +15147,7 @@
 						"trailingCallback": true,
 						"returns": "IQueueBackend",
 						"handle": "IQueueBackend",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -15091,6 +15172,7 @@
 						"trailingCallback": true,
 						"returns": "IQueueBackend",
 						"handle": "IQueueBackend",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -15115,6 +15197,7 @@
 						"trailingCallback": true,
 						"returns": "IQueueBackend",
 						"handle": "IQueueBackend",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -15233,9 +15316,15 @@
 								"type": "{ job: JobJson; jobId: string; parentKeyOpts?: ParentKeyOpts | undefined; }[]",
 								"optional": false,
 								"rest": false
+							},
+							{
+								"name": "onJobAdded",
+								"type": "((index: number, id: string) => void) | undefined",
+								"optional": true,
+								"rest": false
 							}
 						],
-						"trailingCallback": false,
+						"trailingCallback": true,
 						"returns": "Promise<string[]>",
 						"resolves": "string[]",
 						"traits": [
@@ -16952,6 +17041,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -16976,6 +17066,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17006,6 +17097,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17024,6 +17116,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17054,6 +17147,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17084,6 +17178,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17114,6 +17209,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17132,6 +17228,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17150,6 +17247,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17174,6 +17272,7 @@
 						"trailingCallback": false,
 						"returns": "IRedisTransaction",
 						"handle": "IRedisTransaction",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17265,6 +17364,7 @@
 						"trailingCallback": true,
 						"returns": "PgPool",
 						"handle": "PgPool",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17287,6 +17387,7 @@
 						"trailingCallback": true,
 						"returns": "PgPool",
 						"handle": "PgPool",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17305,6 +17406,7 @@
 						"trailingCallback": false,
 						"returns": "PgPool",
 						"handle": "PgPool",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17368,6 +17470,7 @@
 						"trailingCallback": true,
 						"returns": "PgListenClient",
 						"handle": "PgListenClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17390,6 +17493,7 @@
 						"trailingCallback": true,
 						"returns": "PgListenClient",
 						"handle": "PgListenClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17412,6 +17516,7 @@
 						"trailingCallback": true,
 						"returns": "PgListenClient",
 						"handle": "PgListenClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17436,6 +17541,7 @@
 						"trailingCallback": true,
 						"returns": "PgListenClient",
 						"handle": "PgListenClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17454,6 +17560,7 @@
 						"trailingCallback": false,
 						"returns": "PgListenClient",
 						"handle": "PgListenClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17562,6 +17669,7 @@
 						"trailingCallback": true,
 						"returns": "PgPoolClient",
 						"handle": "PgPoolClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17584,6 +17692,7 @@
 						"trailingCallback": true,
 						"returns": "PgPoolClient",
 						"handle": "PgPoolClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17606,6 +17715,7 @@
 						"trailingCallback": true,
 						"returns": "PgPoolClient",
 						"handle": "PgPoolClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17630,6 +17740,7 @@
 						"trailingCallback": true,
 						"returns": "PgPoolClient",
 						"handle": "PgPoolClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17648,6 +17759,7 @@
 						"trailingCallback": false,
 						"returns": "PgPoolClient",
 						"handle": "PgPoolClient",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -17730,6 +17842,7 @@
 		"Exception",
 		"ExceptionType",
 		"Time",
+		"JobsAddedMetricAttributes",
 		"QueueBaseOptions",
 		"KeyPrefixOptions",
 		"RedisKeyPrefixOptions",
@@ -17793,6 +17906,7 @@
 		"RawCommand",
 		"JobData",
 		"QueueEventsListener",
+		"JobQueue",
 		"FlowJobEntry",
 		"AddNodeOpts",
 		"AddChildrenOpts",
@@ -17815,6 +17929,10 @@
 		"Processor",
 		"WorkerListener",
 		"randomUUID",
+		"RedisConnectionClass",
+		"RedisQueueBackendClass",
+		"RedisBackendFactoryOptions",
+		"RedisConnectionFactoryOptions",
 		"BackendClasses",
 		"createPostgresBackend",
 		"PostgresConnection",
