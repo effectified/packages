@@ -1,10 +1,10 @@
 {
 	"package": "nodemailer",
-	"version": "10.6.1",
+	"version": "11.2.0",
 	"types": {
 		"from": "bundled",
 		"package": "nodemailer",
-		"version": "10.6.1"
+		"version": "11.2.0"
 	},
 	"entry": "named",
 	"exports": [
@@ -445,6 +445,7 @@
 						"trailingCallback": true,
 						"returns": "Mail<SMTPSentMessageInfo, SMTPPoolOptions>",
 						"handle": "Mail",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
@@ -612,7 +613,7 @@
 							},
 							{
 								"name": "callback",
-								"type": "ResultCallback<SMTPSentMessageInfo>",
+								"type": "TransportCallback<SMTPSentMessageInfo>",
 								"optional": false,
 								"rest": false
 							}
@@ -695,12 +696,19 @@
 						"trailingCallback": true,
 						"returns": "Transport<SMTPSentMessageInfo, SMTPPoolOptions>",
 						"handle": "Transport",
+						"receiver": true,
 						"traits": [
 							"sync"
 						]
 					}
 				]
 			},
+			"optional": [
+				"verify",
+				"close",
+				"isIdle",
+				"on"
+			],
 			"properties": {
 				"supportsAbortSignal": {
 					"type": "boolean | undefined"
@@ -1048,6 +1056,7 @@
 		"Transporter",
 		"NodemailerError",
 		"ErrorCode",
+		"TransportCallback",
 		"MailMessage",
 		"MailMessageData",
 		"PluginFunction",
